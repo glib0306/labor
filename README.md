@@ -57,16 +57,18 @@ Phase 1 (the foundation) and the core modules of section 8:
 
 Prerequisites: Node.js 12.22, Python 3.7, and MySQL 5.6.3+ (MariaDB 10.x also works for development).
 
+Backend and frontend share one `node_modules` folder in the project root. All dependencies are listed in the root `package.json`. Run `npm install` only in the project root. Running it inside `backend` or `frontend` installs nothing, because their `package.json` files list no dependencies; their scripts load tools from `../node_modules`.
+
 ```powershell
+npm install        # in the project root; installs for backend and frontend
+
 cd backend
-npm install
 copy NUL .env      # optional; see "Configuration" below
 npm run migrate    # creates the database named by DB_NAME and applies migrations/
 npm run seed       # roles, permissions and the admin account
 npm run seed -- --demo   # optional: demo company with 40 employees and 90 days of data
 
 cd ..\frontend
-npm install
 npm run build      # writes frontend/out, which the backend serves
 
 cd ..\backend
@@ -111,7 +113,7 @@ On a database that already has the demo company, running `npm run seed -- --demo
 
 Install once on a machine that has internet access. Then copy these folders to the offline server:
 
-- `backend/node_modules`
+- `node_modules` (in the project root)
 - `frontend/out`
 - `ai-engine`
 
@@ -127,6 +129,8 @@ Alternatively, use `npm pack` or an internal npm mirror. The AI engine needs not
 | `npm run typecheck` (backend and frontend) | TypeScript checks |
 | `node scripts/smoke-test.js` (backend) | end-to-end API checks against a running server with demo data |
 | `python -m unittest test_models` (ai-engine) | AI model tests |
+
+The same commands can be run from the project root: `npm run build` (frontend, then backend), `npm start`, `npm test`, `npm run typecheck`, `npm run migrate`, `npm run dev:backend` and `npm run dev:frontend`. Run commands that take extra arguments, such as `npm run seed -- --demo`, from the `backend` folder. With npm 6, extra arguments given at the root are not passed on to the script.
 
 Migrations are checksum-locked. Never edit an applied file in `backend/migrations`; add a new numbered file instead.
 
