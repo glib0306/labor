@@ -1,0 +1,11 @@
+node_modules/
+backend/dist/
+frontend/.next/
+frontend/out/
+keys/
+storage/
+.env
+*.log
+__pycache__/
+labor.sql
+storage-test/
